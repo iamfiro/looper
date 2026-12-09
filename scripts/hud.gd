@@ -2,7 +2,7 @@ extends Control
 
 const ICON_SCENE = preload("res://scene/clone_status_icon.tscn")
 
-@onready var container: HBoxContainer = $HBoxContainer
+@onready var container: HBoxContainer = $VBoxContainer/HBoxContainer
 
 var icons: Array[CloneStatusIcon] = []
 

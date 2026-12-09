@@ -5,6 +5,17 @@ const JUMP_VELOCITY := -200.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+signal frame_updated(frame: RecordedFrame)
+
+func capture_frame() -> RecordedFrame:
+	return RecordedFrame.new(
+		global_position,
+		sprite.animation,
+		sprite.flip_h,
+		sprite.frame,
+		sprite.frame_progress
+	)
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta / pow(1.5, 2)
@@ -21,6 +32,8 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 	_update_animation(direction)
+	
+	frame_updated.emit(capture_frame())
 	
 func _update_animation(direction: float) -> void:
 	if direction < 0.0:
