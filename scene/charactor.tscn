@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dbeybutn4gfxp"]
+
+[ext_resource type="Script" uid="uid://cxverska7w5fs" path="res://charactor.gd" id="1_tf2sp"]
+[ext_resource type="Texture2D" uid="uid://cuw60tii7mnsa" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export.png" id="2_imsgj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqwsj"]
+atlas = ExtResource("2_imsgj")
+region = Rect2(16, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rosqr"]
+atlas = ExtResource("2_imsgj")
+region = Rect2(8, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfi7u"]
+atlas = ExtResource("2_imsgj")
+region = Rect2(32, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4t2l"]
+atlas = ExtResource("2_imsgj")
+region = Rect2(24, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7elbv"]
+atlas = ExtResource("2_imsgj")
+region = Rect2(0, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwq1m"]
+atlas = ExtResource("2_imsgj")
+region = Rect2(8, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5amr7"]
+atlas = ExtResource("2_imsgj")
+region = Rect2(0, 40, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqwsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rosqr")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfi7u")
+}],
+"loop": 2,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4t2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7elbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwq1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5amr7")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(6, 8)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1864530557]
+script = ExtResource("1_tf2sp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=147443239]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2115679325]
+shape = SubResource("RectangleShape2D_g4v7s")
