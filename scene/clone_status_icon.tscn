@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dfpmw3ibjca2w"]
+
+[ext_resource type="Texture2D" uid="uid://cuw60tii7mnsa" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export.png" id="1_8kxm5"]
+[ext_resource type="Script" uid="uid://b4fj3hbej5emi" path="res://scripts/clone_status_icon.gd" id="2_h71pm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4v7s"]
+atlas = ExtResource("1_8kxm5")
+region = Rect2(-0.2, 48, 8, 8)
+
+[node name="CloneStatusIcon" type="TextureRect" unique_id=1586718661]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+offset_left = -10.0
+offset_top = -11.0
+offset_right = 30.0
+offset_bottom = 29.0
+texture = SubResource("AtlasTexture_g4v7s")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_h71pm")

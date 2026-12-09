@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbeybutn4gfxp"]
 
-[ext_resource type="Script" uid="uid://cxverska7w5fs" path="res://charactor.gd" id="1_tf2sp"]
+[ext_resource type="Script" uid="uid://cxverska7w5fs" path="res://scripts/charactor.gd" id="1_tf2sp"]
 [ext_resource type="Texture2D" uid="uid://cuw60tii7mnsa" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export.png" id="2_imsgj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yqwsj"]
