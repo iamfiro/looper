@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dbeybutn4gfxp" path="res://scene/charactor.tscn" id="1_5kiuu"]
 [ext_resource type="Texture2D" uid="uid://cuw60tii7mnsa" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export.png" id="1_dbls1"]
+[ext_resource type="Script" uid="uid://brjku1b57tmsa" path="res://scripts/clone_manager.gd" id="1_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://c6mvc2jojgifc" path="res://scene/ui.tscn" id="1_xwcet"]
 [ext_resource type="PackedScene" uid="uid://cerin3xa3srv2" path="res://scene/killzone.tscn" id="3_33cqm"]
 
@@ -252,3 +253,10 @@ position = Vector2(-104, 74)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1354206273]
 shape = SubResource("WorldBoundaryShape2D_g4v7s")
+
+[node name="CloneManager" type="Node" parent="." unique_id=189343785 node_paths=PackedStringArray("player", "clone_container")]
+script = ExtResource("1_p1ry8")
+player = NodePath("../Player")
+clone_container = NodePath("../Clones")
+
+[node name="Clones" type="Node2D" parent="." unique_id=405337296]
