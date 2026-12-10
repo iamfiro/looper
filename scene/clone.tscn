@@ -1,74 +1,7 @@
 [gd_scene format=3 uid="uid://cqjykpbrar4vw"]
 
 [ext_resource type="Script" uid="uid://bafypfhpkfg32" path="res://scripts/clone.gd" id="1_1d1tr"]
-[ext_resource type="Texture2D" uid="uid://dml6775n24ag2" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export-export.png" id="1_2fscw"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2fscw"]
-atlas = ExtResource("1_2fscw")
-region = Rect2(16, 56, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1d1tr"]
-atlas = ExtResource("1_2fscw")
-region = Rect2(8, 56, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j6scx"]
-atlas = ExtResource("1_2fscw")
-region = Rect2(32, 56, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_inlh2"]
-atlas = ExtResource("1_2fscw")
-region = Rect2(24, 56, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hg0c5"]
-atlas = ExtResource("1_2fscw")
-region = Rect2(0, 64, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0twqq"]
-atlas = ExtResource("1_2fscw")
-region = Rect2(8, 64, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_crmjy"]
-atlas = ExtResource("1_2fscw")
-region = Rect2(0, 64, 8, 8)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2fscw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1d1tr")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j6scx")
-}],
-"loop": 1,
-"name": &"jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_inlh2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hg0c5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0twqq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_crmjy")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 7.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://btkv1mwqpdjk" path="res://scene/clone_frames.tres" id="2_1d1tr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(6, 8)
@@ -79,7 +12,7 @@ collision_mask = 0
 script = ExtResource("1_1d1tr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=643363331]
-sprite_frames = SubResource("SpriteFrames_yf5fn")
+sprite_frames = ExtResource("2_1d1tr")
 animation = &"walk"
 frame_progress = 0.63459873
 

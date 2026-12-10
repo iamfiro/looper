@@ -33,6 +33,8 @@ func start_recording() -> void:
 	print("Recording started")
 	if _find_empty_slot() == -1:
 		return
+		
+	player.enter_recording_mode()
 
 	recorded_frames.clear()
 	recorded_frames.append(player.capture_frame())
@@ -42,10 +44,12 @@ func start_recording() -> void:
 
 
 func stop_recording() -> void:
-	print("Recording stopped")
-	print("Recorded frames: ", recorded_frames.size())
+	print("recording stopped")
+	print("recorded frames: ", recorded_frames.size())
 	is_recording = false
 	recording_changed.emit(false)
+	
+	player.exit_recording_mode()
 
 	if recorded_frames.size() < 2:
 		return
