@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dbeybutn4gfxp" path="res://scene/charactor.tscn" id="1_5kiuu"]
 [ext_resource type="Texture2D" uid="uid://cuw60tii7mnsa" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export.png" id="1_dbls1"]
 [ext_resource type="Script" uid="uid://brjku1b57tmsa" path="res://scripts/clone_manager.gd" id="1_p1ry8"]
+[ext_resource type="Script" uid="uid://ds1jke8b1rskh" path="res://scene/game.gd" id="1_xlg7c"]
 [ext_resource type="PackedScene" uid="uid://c6mvc2jojgifc" path="res://scene/ui.tscn" id="1_xwcet"]
 [ext_resource type="PackedScene" uid="uid://cerin3xa3srv2" path="res://scene/killzone.tscn" id="3_33cqm"]
 
@@ -231,7 +232,8 @@ sources/0 = SubResource("TileSetAtlasSource_33cqm")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 
-[node name="Game" type="Node3D" unique_id=2065945900]
+[node name="Game" type="Node2D" unique_id=1788408889]
+script = ExtResource("1_xlg7c")
 
 [node name="UI" parent="." unique_id=1989044074 instance=ExtResource("1_xwcet")]
 
