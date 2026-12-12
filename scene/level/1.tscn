@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://dbeybutn4gfxp" path="res://scene/charactor.tscn" id="1_5kiuu"]
 [ext_resource type="Texture2D" uid="uid://cuw60tii7mnsa" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export.png" id="1_dbls1"]
 [ext_resource type="Script" uid="uid://brjku1b57tmsa" path="res://scripts/clone_manager.gd" id="1_p1ry8"]
-[ext_resource type="Script" uid="uid://ds1jke8b1rskh" path="res://scene/game.gd" id="1_xlg7c"]
+[ext_resource type="Script" uid="uid://ds1jke8b1rskh" path="res://scripts/game.gd" id="1_xlg7c"]
 [ext_resource type="PackedScene" uid="uid://c6mvc2jojgifc" path="res://scene/ui.tscn" id="1_xwcet"]
 [ext_resource type="PackedScene" uid="uid://cerin3xa3srv2" path="res://scene/killzone.tscn" id="3_33cqm"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_33cqm"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xlg7c"]
 texture = ExtResource("1_dbls1")
 texture_region_size = Vector2i(8, 8)
 3:0/0 = 0
@@ -228,12 +228,19 @@ texture_region_size = Vector2i(8, 8)
 tile_size = Vector2i(8, 8)
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_33cqm")
+sources/0 = SubResource("TileSetAtlasSource_xlg7c")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 
 [node name="Game" type="Node2D" unique_id=1788408889]
 script = ExtResource("1_xlg7c")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=420367976]
+offset_left = -333.0
+offset_top = -134.0
+offset_right = 188.0
+offset_bottom = 119.0
+color = Color(1, 0.8, 0.6666667, 1)
 
 [node name="UI" parent="." unique_id=1989044074 instance=ExtResource("1_xwcet")]
 
