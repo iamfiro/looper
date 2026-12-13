@@ -19,19 +19,27 @@ func _ready() -> void:
 	original_sprite_frames = sprite.sprite_frames
 	
 func enter_recording_mode() -> void:
+	if clone_sprite_frames == null:
+		push_error("not assign")
+		return
+		
 	recording_start_position = global_position
 	recording_start_velocity = velocity
+	
 	recording_ghost = sprite.duplicate() as AnimatedSprite2D
 	
 	get_parent().add_child(recording_ghost)
 	
 	recording_ghost.global_transform = sprite.global_transform
-	
 	recording_ghost.pause()
 	recording_ghost.modulate.a = 0.3
 	
 	sprite.sprite_frames = clone_sprite_frames
+	sprite.modulate.a = 1.0
+	sprite.show()
 	sprite.play("idle")
+	
+	print(clone_sprite_frames.get_animation_names())
 	
 func exit_recording_mode() -> void:
 	global_position = recording_start_position

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbeybutn4gfxp"]
 
 [ext_resource type="Script" uid="uid://cxverska7w5fs" path="res://scripts/charactor.gd" id="1_tf2sp"]
+[ext_resource type="SpriteFrames" uid="uid://btkv1mwqpdjk" path="res://scene/clone_frames.tres" id="2_gq2pt"]
 [ext_resource type="Texture2D" uid="uid://cuw60tii7mnsa" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export.png" id="2_imsgj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yqwsj"]
@@ -77,6 +78,7 @@ size = Vector2(6, 8)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_tf2sp")
+clone_sprite_frames = ExtResource("2_gq2pt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=147443239]
 sprite_frames = SubResource("SpriteFrames_g4v7s")

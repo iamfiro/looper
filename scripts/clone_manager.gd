@@ -60,6 +60,12 @@ func stop_recording() -> void:
 		return
 
 	var clone := CLONE_SCENE.instantiate() as Clone
+	
+	clone.hide()
+	
+	clone.position = clone_container.to_local(
+		recorded_frames[0].position
+	)
 
 	clone_container.add_child(clone)
 	clone.setup(recorded_frames)

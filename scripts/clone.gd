@@ -10,9 +10,13 @@ func setup(recorded_frames: Array[RecordedFrame]) -> void:
 	frames = recorded_frames.duplicate()
 	frame_index = 0
 	
-	if not frames.is_empty():
-		_apply_frame(frames[0])
-		reset_physics_interpolation()
+	if frames.is_empty():
+		return
+		
+	_apply_frame(frames[0])
+	reset_physics_interpolation()
+	
+	show()
 		
 func _physics_process(_delta: float) -> void:
 	if frames.is_empty():

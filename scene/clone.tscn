@@ -9,6 +9,7 @@ size = Vector2(6, 8)
 [node name="Clone" type="AnimatableBody2D" unique_id=732039724]
 collision_layer = 4
 collision_mask = 0
+sync_to_physics = false
 script = ExtResource("1_1d1tr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=643363331]
