@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dlmrohtpoxh13"]
 
+[ext_resource type="Script" uid="uid://celij6abd35d4" path="res://shader/canvas.gd" id="1_doghc"]
 [ext_resource type="Shader" uid="uid://7ifgnrkxf85y" path="res://shader/distortion.gdshader" id="2_w3xpk"]
 [ext_resource type="Script" uid="uid://c3nbcvc1q1o51" path="res://shader/color_rect.gd" id="3_m5uvp"]
 
@@ -10,6 +11,8 @@ shader_parameter/aberration = 2.0
 
 [node name="Postprocessing" type="CanvasLayer" unique_id=1938014998]
 layer = 100
+visible = false
+script = ExtResource("1_doghc")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=405564261]
 material = SubResource("ShaderMaterial_onfsl")
