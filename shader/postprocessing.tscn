@@ -5,8 +5,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_onfsl"]
 shader = ExtResource("2_w3xpk")
 shader_parameter/curvature = 0.12
-shader_parameter/aberration = 1.0
-shader_parameter/vignette = 0.4
+shader_parameter/aberration = 2.0
 
 [node name="Postprocessing" type="CanvasLayer" unique_id=1938014998]
 
