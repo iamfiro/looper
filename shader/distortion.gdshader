@@ -1,7 +1,14 @@
 shader_type canvas_item;
+render_mode unshaded;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
+uniform float curvature : hint_range(0.0, 0.3) = 0.2;
 
 void fragment() {
-	COLOR = texture(screen_texture, SCREEN_UV);
+	vec2 p = SCREEN_UV * 2.0 - 1.0;
+
+	vec2 warped = p * (1.0 + dot(p, p) * curvature);
+	vec2 uv = warped * 0.5 + 0.5;
+
+	COLOR = texture(screen_texture, uv);
 }
