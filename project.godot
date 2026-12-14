@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Looper"
-run/main_scene="uid://cia0vj8gf5y87"
+run/main_scene="uid://dpowdetvyd82s"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
