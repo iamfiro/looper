@@ -125,4 +125,4 @@ record_clone={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
-environment/defaults/default_clear_color=Color(0.8259276, 0.74997085, 0.6569123, 1)
+environment/defaults/default_clear_color=Color(1, 0.8, 0.6666667, 1)

@@ -254,15 +254,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ycsd2")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=146908769]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0.8, 0.6666667, 1)
-
 [node name="TileMap" type="TileMap" parent="." unique_id=1819329773]
 position = Vector2(-76, -262)
 scale = Vector2(6, 6)
