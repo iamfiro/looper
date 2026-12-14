@@ -5,6 +5,8 @@ uniform sampler2D screen_texture :
 	hint_screen_texture, repeat_disable, filter_linear;
 
 uniform float curvature : hint_range(0.0, 0.3) = 0.12;
+uniform float aberration : hint_range(0.0, 10.0) = 1.0;
+uniform float vignette : hint_range(0.0, 1.0) = 0.4;
 
 void fragment() {
 	vec2 p = SCREEN_UV * 2.0 - 1.0;
@@ -14,5 +16,13 @@ void fragment() {
 
 	vec2 uv = warped * 0.5 + 0.5;
 
-	COLOR = texture(screen_texture, uv);
+	vec2 offset = vec2(aberration) * SCREEN_PIXEL_SIZE;
+
+	float r = texture(screen_texture, uv + offset).r;
+	float g = texture(screen_texture, uv).g;
+	float b = texture(screen_texture, uv - offset).b;
+
+	float v = 1.0 - dot(p, p) * vignette;
+
+	COLOR = vec4(vec3(r, g, b) * v, 1.0);
 }
