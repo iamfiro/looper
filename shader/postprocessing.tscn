@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dlmrohtpoxh13"]
 
 [ext_resource type="Shader" uid="uid://7ifgnrkxf85y" path="res://shader/distortion.gdshader" id="2_w3xpk"]
+[ext_resource type="Script" uid="uid://c3nbcvc1q1o51" path="res://shader/color_rect.gd" id="3_m5uvp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_onfsl"]
 shader = ExtResource("2_w3xpk")
@@ -8,6 +9,7 @@ shader_parameter/curvature = 0.12
 shader_parameter/aberration = 2.0
 
 [node name="Postprocessing" type="CanvasLayer" unique_id=1938014998]
+layer = 100
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=405564261]
 material = SubResource("ShaderMaterial_onfsl")
@@ -16,3 +18,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_m5uvp")
