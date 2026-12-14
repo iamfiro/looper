@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dlmrohtpoxh13"]
+
+[ext_resource type="Shader" uid="uid://7ifgnrkxf85y" path="res://shader/distortion.gdshader" id="2_w3xpk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onfsl"]
+shader = ExtResource("2_w3xpk")
+
+[node name="Postprocessing" type="CanvasLayer" unique_id=1938014998]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=405564261]
+material = SubResource("ShaderMaterial_onfsl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
