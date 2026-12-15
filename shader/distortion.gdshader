@@ -15,12 +15,16 @@ void fragment() {
 	warped /= 1.0 + curvature;
 
 	vec2 uv = warped * 0.5 + 0.5;
+	vec2 res = 1.0 / SCREEN_PIXEL_SIZE;
 
-	vec2 offset = p * (aberration + rec_amount * 3.0) * SCREEN_PIXEL_SIZE;
+	vec2 offset = p * (aberration + rec_amount * 1.5) * SCREEN_PIXEL_SIZE;
 
 	float r = texture(screen_texture, uv + offset).r;
 	float g = texture(screen_texture, uv).g;
 	float b = texture(screen_texture, uv - offset).b;
 
-	COLOR = vec4(r, g, b, 1.0);
+	vec3 color = vec3(r, g, b);
+	color = mix(color, vec3(dot(color, vec3(0.299, 0.587, 0.114))), 0.6 * rec_amount);
+
+	COLOR = vec4(color, 1.0);
 }
