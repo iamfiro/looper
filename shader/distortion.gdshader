@@ -26,5 +26,7 @@ void fragment() {
 	vec3 color = vec3(r, g, b);
 	color = mix(color, vec3(dot(color, vec3(0.299, 0.587, 0.114))), 0.6 * rec_amount);
 
+	color *= 0.85 + 0.15 * sin(uv.y * res.y * 3.14159);
+
 	COLOR = vec4(color, 1.0);
 }
