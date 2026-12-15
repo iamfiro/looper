@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue_box.gd" id="1_dialogue"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tail"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_text"]
+font_size = 16
+font_color = Color(0.3882353, 0.35686275, 0.32156864, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font_size = 10
+font_color = Color(0.3882353, 0.35686275, 0.32156864, 0.7)
+
+[node name="DialogueBox" type="CanvasLayer"]
+layer = 140
+script = ExtResource("1_dialogue")
+
+[node name="Bubble" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Tail" type="Panel" parent="Bubble"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -14.0
+offset_right = 6.0
+offset_bottom = -2.0
+rotation = 0.7853982
+pivot_offset = Vector2(6, 6)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tail")
+
+[node name="Panel" type="PanelContainer" parent="Bubble"]
+layout_mode = 0
+custom_minimum_size = Vector2(240, 0)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Bubble/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Text" type="Label" parent="Bubble/Panel/VBoxContainer"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_text")
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Bubble"]
+layout_mode = 0
+mouse_filter = 2
+text = "SPACE"
+label_settings = SubResource("LabelSettings_hint")
+horizontal_alignment = 2
