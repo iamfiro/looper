@@ -4,8 +4,6 @@
 [ext_resource type="Script" uid="uid://b1iwl1wc6nvd8" path="res://scripts/level_select.gd" id="1_rch43"]
 [ext_resource type="Texture2D" uid="uid://cxrobi0w7vmbs" path="res://assets/ui/level_select_button.png" id="2_lc6rc"]
 
-[sub_resource type="GDScript" id="GDScript_lc6rc"]
-
 [node name="LevelSelect" type="Control" unique_id=24188380]
 layout_mode = 3
 anchors_preset = 15
@@ -55,7 +53,6 @@ offset_right = 111.0
 offset_bottom = 35.5
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_lc6rc")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="LevelList" unique_id=1485631013]
 layout_mode = 2
