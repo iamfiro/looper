@@ -22,7 +22,8 @@ void fragment() {
 	vec2 res = 1.0 / SCREEN_PIXEL_SIZE;
 
 	float band = fract(uv.y * 0.6 - TIME * 0.25);
-	uv.y += smoothstep(0.0, 0.03, band) * 0.01 * rec_amount;
+	uv.x += smoothstep(0.0, 0.03, band) * (1.0 - smoothstep(0.03, 0.06, band)) * 0.004 * rec_amount;
+	uv.x += (hash(vec2(floor(uv.y * res.y / 2.0), floor(TIME * 30.0))) - 0.5) * 0.0015 * rec_amount;
 
 	vec2 offset = p * (aberration + rec_amount * 1.5) * SCREEN_PIXEL_SIZE;
 
@@ -31,7 +32,7 @@ void fragment() {
 	float b = texture(screen_texture, uv - offset).b;
 
 	vec3 color = vec3(r, g, b);
-	color = mix(color, vec3(dot(color, vec3(0.299, 0.587, 0.114))), 0.6 * rec_amount);
+	color = mix(color, vec3(dot(color, vec3(0.299, 0.587, 0.114))), 0.25 * rec_amount);
 
 	color *= 1.0 - 0.15 * (1.0 + rec_amount) * (0.5 + 0.5 * sin(uv.y * res.y / 3.0 * 6.2831853));
 	color += (hash(uv * res + fract(TIME) * 100.0) - 0.5) * (0.03 + rec_amount * 0.05);
