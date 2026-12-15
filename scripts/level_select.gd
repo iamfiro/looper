@@ -44,4 +44,4 @@ func create_level_button(level: int) -> void:
 	button.pressed.connect(_on_level_pressed.bind(level))
 	
 func _on_level_pressed(level: int) -> void:
-	print(level)
+	get_tree().change_scene_to_file("res://scene/level/level_" + str(level) + ".tscn")
