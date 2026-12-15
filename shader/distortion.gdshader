@@ -38,5 +38,11 @@ void fragment() {
 	color += (hash(uv * res + fract(TIME) * 100.0) - 0.5) * (0.03 + rec_amount * 0.05);
 	color *= 1.0 - 0.015 * (1.0 + rec_amount * 2.0) * (0.5 + 0.5 * sin(TIME * 60.0));
 
+	float vignette = uv.x * uv.y * (1.0 - uv.x) * (1.0 - uv.y);
+	color *= mix(1.0, clamp(pow(vignette * 16.0, 0.25), 0.0, 1.0), 0.2);
+
+	vec2 edge = abs(uv - 0.5) - 0.46;
+	color *= 1.0 - smoothstep(-0.002, 0.002, length(max(edge, 0.0)) - 0.04);
+
 	COLOR = vec4(color, 1.0);
 }
