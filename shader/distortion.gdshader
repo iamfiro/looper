@@ -21,6 +21,9 @@ void fragment() {
 	vec2 uv = warped * 0.5 + 0.5;
 	vec2 res = 1.0 / SCREEN_PIXEL_SIZE;
 
+	float band = fract(uv.y * 0.6 - TIME * 0.25);
+	uv.y += smoothstep(0.0, 0.03, band) * 0.01 * rec_amount;
+
 	vec2 offset = p * (aberration + rec_amount * 1.5) * SCREEN_PIXEL_SIZE;
 
 	float r = texture(screen_texture, uv + offset).r;
