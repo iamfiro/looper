@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const SPEED := 60
-const JUMP_VELOCITY := -200.0
+const JUMP_VELOCITY := -250.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -12,6 +12,8 @@ var recording_start_position: Vector2
 var recording_start_velocity: Vector2
 
 var recording_ghost: AnimatedSprite2D
+var can_move: bool = true
+var can_jump: bool = true
 
 signal frame_updated(frame: RecordedFrame)
 
@@ -69,10 +71,13 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta / pow(1.5, 2)
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if can_jump and Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY / 1.5
 		
-	var direction := Input.get_axis("move_left", "move_right")
+	var direction := 0.0
+	
+	if can_move:
+		direction = Input.get_axis("move_left", "move_right")
 	
 	if direction != 0.0:
 		velocity.x = direction * SPEED

@@ -10,6 +10,7 @@ const CLONE_SCENE = preload("res://scene/clone.tscn")
 @export var player: CharacterBody2D
 @export var clone_container: Node2D
 
+var enabled: bool = true
 var is_recording: bool = false
 
 var recorded_frames: Array[RecordedFrame] = []
@@ -22,6 +23,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not enabled:
+		return
+
 	if event.is_action_pressed("record_clone"):
 		if is_recording:
 			stop_recording()
