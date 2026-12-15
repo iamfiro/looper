@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://itxomh78r2el" path="res://scripts/title.gd" id="1_ycsd2"]
 [ext_resource type="Texture2D" uid="uid://dml6775n24ag2" path="res://assets/kenney_pico-8-platformer/Default/Tilemap/tilemap_packed-export-export.png" id="2_hr6ky"]
 [ext_resource type="SpriteFrames" uid="uid://btkv1mwqpdjk" path="res://scene/clone_frames.tres" id="3_qaeh8"]
+[ext_resource type="PackedScene" uid="uid://dlmrohtpoxh13" path="res://shader/postprocessing.tscn" id="6_th0ar"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hr6ky"]
 texture = ExtResource("2_hr6ky")
@@ -305,5 +306,7 @@ theme_override_colors/font_color = Color(0.3882353, 0.35686275, 0.32156864, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_4fdtc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_hr6ky")
 text = "QUIT"
+
+[node name="Postprocessing" parent="." unique_id=1938014998 instance=ExtResource("6_th0ar")]
 
 [editable path="DemoCharacterBlue"]
