@@ -8,6 +8,10 @@ uniform float curvature : hint_range(0.0, 0.3) = 0.12;
 uniform float aberration : hint_range(0.0, 10.0) = 2.0;
 uniform float rec_amount : hint_range(0.0, 1.0) = 0.0;
 
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
 void fragment() {
 	vec2 p = SCREEN_UV * 2.0 - 1.0;
 
@@ -27,6 +31,8 @@ void fragment() {
 	color = mix(color, vec3(dot(color, vec3(0.299, 0.587, 0.114))), 0.6 * rec_amount);
 
 	color *= 0.85 + 0.15 * sin(uv.y * res.y * 3.14159);
+
+	color += (hash(uv * res) - 0.5) * 0.1;
 
 	COLOR = vec4(color, 1.0);
 }
