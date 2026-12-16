@@ -22,8 +22,9 @@ func _physics_process(_delta: float) -> void:
 		return
 
 	for body in entrance.get_overlapping_bodies():
-		_leave(body)
-		return
+		if body.recording_ghost == null:
+			_leave(body)
+			return
 
 func _on_plate_changed(_pressed: bool) -> void:
 	for plate in plates:
@@ -36,7 +37,7 @@ func _on_plate_changed(_pressed: bool) -> void:
 func _set_open(value: bool) -> void:
 	is_open = value
 	sprite.region_rect.position.x = 120 if is_open else 104
-	shape.set_deferred("disabled", is_open)
+	shape.set_deferred("disabled", is_open or next_level != "")
 
 func _leave(player: Node2D) -> void:
 	leaving = true
