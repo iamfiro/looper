@@ -96,12 +96,12 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta / pow(1.5, 2)
 
-	if can_jump and Input.is_action_just_pressed("jump") and is_on_floor():
+	if can_jump and not dropping and Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY / 1.5
 		
 	var direction := 0.0
 	
-	if can_move:
+	if can_move and not dropping:
 		direction = Input.get_axis("move_left", "move_right")
 	
 	if direction != 0.0:
@@ -110,7 +110,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, SPEED)
 		
 	move_and_slide()
-	_update_animation(direction)
+	
+	if not dropping:
+		_update_animation(direction)
 	
 	frame_updated.emit(capture_frame())
 	
