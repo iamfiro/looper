@@ -9,7 +9,12 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
-	body.velocity.y = -power
+	if body is CharacterBody2D:
+		if body.velocity.y < 0.0:
+			return
+
+		body.velocity.y = -power
+
 	_bounce()
 
 func _bounce() -> void:
