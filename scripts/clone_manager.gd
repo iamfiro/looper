@@ -12,6 +12,7 @@ const CLONE_SCENE = preload("res://scene/clone.tscn")
 
 var enabled: bool = true
 var is_recording: bool = false
+var is_starting: bool = false
 
 var recorded_frames: Array[RecordedFrame] = []
 var clones: Array[Clone] = []
@@ -23,7 +24,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not enabled:
+	if not enabled or is_starting:
 		return
 
 	if event.is_action_pressed("record_clone"):
@@ -39,6 +40,13 @@ func start_recording() -> void:
 		return
 		
 	player.enter_recording_mode()
+	
+	is_starting = true
+	
+	if player.dropping:
+		await player.drop_finished
+		
+	is_starting = false
 
 	recorded_frames.clear()
 	recorded_frames.append(player.capture_frame())

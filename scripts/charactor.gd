@@ -74,7 +74,9 @@ func exit_recording_mode() -> void:
 	
 	reset_physics_interpolation()
 	
-	
+	sprite.position = Vector2.ZERO
+	sprite.scale = Vector2.ONE
+	sprite.modulate.a = 1.0
 	sprite.sprite_frames = original_sprite_frames
 	
 	sprite.play("idle")
