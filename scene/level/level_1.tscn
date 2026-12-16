@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scene/killzone.tscn" id="5_killzone"]
 [ext_resource type="Script" path="res://scripts/clone_manager.gd" id="6_clones"]
 [ext_resource type="PackedScene" path="res://shader/postprocessing.tscn" id="7_post"]
+[ext_resource type="PackedScene" path="res://scene/rec_indicator.tscn" id="8_rec"]
 [ext_resource type="PackedScene" path="res://scene/guide.tscn" id="12_guide"]
 [ext_resource type="PackedScene" path="res://scene/dialogue_box.tscn" id="13_dialogue"]
 [ext_resource type="Script" path="res://scripts/cutscene.gd" id="14_cutscene"]
@@ -288,3 +289,5 @@ clone_manager = NodePath("../CloneManager")
 guide = NodePath("../Guide")
 dialogue = NodePath("../DialogueBox")
 prompt = NodePath("../KeyPrompt")
+
+[node name="RecIndicator" parent="." instance=ExtResource("8_rec")]
