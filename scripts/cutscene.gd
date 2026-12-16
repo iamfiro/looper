@@ -8,10 +8,6 @@ signal finished
 @export var dialogue: DialogueBox
 @export var prompt: KeyPrompt
 
-@export var start_delay: float = 0.8
-@export var stop_x: float = 60.0
-@export var exit_x: float = 140.0
-
 func _ready() -> void:
 	player.can_move = false
 	player.can_jump = false
@@ -20,9 +16,9 @@ func _ready() -> void:
 	_play()
 
 func _play() -> void:
-	await get_tree().create_timer(start_delay).timeout
+	await get_tree().create_timer(0.8).timeout
 
-	guide.walk_to(stop_x)
+	guide.walk_to(60)
 	await guide.arrived
 
 	guide.look_target = player
@@ -71,7 +67,7 @@ func _play() -> void:
 	finished.emit()
 
 	guide.look_target = null
-	guide.walk_to(exit_x)
+	guide.walk_to(140)
 	await guide.arrived
 
 	guide.queue_free()

@@ -3,13 +3,6 @@ extends CanvasLayer
 
 signal advanced
 
-const CHARS_PER_SECOND := 40.0
-const TAIL_HEIGHT := 8.0
-const SCREEN_MARGIN := 12.0
-const HINT_GAP := 4.0
-
-@export var head_offset: Vector2 = Vector2(0, -32)
-
 @onready var bubble: Control = $Bubble
 @onready var panel: PanelContainer = $Bubble/Panel
 @onready var text_label: Label = $Bubble/Panel/VBoxContainer/Text
@@ -23,14 +16,12 @@ func _ready() -> void:
 	hide()
 
 func open(p_target: Node2D) -> void:
-	text_label.text = ""
 	target = p_target
+	text_label.text = ""
 	show()
 
 	bubble.scale = Vector2(0.6, 0.6)
-
-	var tween := create_tween()
-	tween.tween_property(bubble, "scale", Vector2.ONE, 0.2) \
+	create_tween().tween_property(bubble, "scale", Vector2.ONE, 0.2) \
 		.set_trans(Tween.TRANS_BACK) \
 		.set_ease(Tween.EASE_OUT)
 
@@ -58,9 +49,7 @@ func _type(line: String) -> void:
 		typing_tween.kill()
 
 	typing_tween = create_tween()
-	typing_tween.tween_property(
-		text_label, "visible_ratio", 1.0, line.length() / CHARS_PER_SECOND
-	)
+	typing_tween.tween_property(text_label, "visible_ratio", 1.0, line.length() / 40.0)
 	typing_tween.finished.connect(_show_hint)
 
 func _show_hint() -> void:
@@ -71,21 +60,18 @@ func _process(_delta: float) -> void:
 		return
 
 	panel.reset_size()
-	panel.position = Vector2(-panel.size.x / 2.0, -TAIL_HEIGHT - panel.size.y)
-	
 	hint_label.reset_size()
-	hint_label.position = Vector2(
-		panel.size.x / 2.0 - hint_label.size.x,
-		-TAIL_HEIGHT + HINT_GAP
-	)
+
+	panel.position = Vector2(-panel.size.x / 2, -8 - panel.size.y)
+	hint_label.position = Vector2(panel.size.x / 2 - hint_label.size.x, -4)
 
 	var screen := get_viewport().get_visible_rect().size
-	var half_width := panel.size.x / 2.0 + SCREEN_MARGIN
-	var tip := target.get_global_transform_with_canvas().origin + head_offset
+	var half := panel.size.x / 2 + 12
+	var pos := target.get_global_transform_with_canvas().origin + Vector2(0, -32)
 
-	bubble.position = tip.clamp(
-		Vector2(half_width, panel.size.y + TAIL_HEIGHT + SCREEN_MARGIN),
-		Vector2(screen.x - half_width, screen.y - SCREEN_MARGIN - hint_label.size.y)
+	bubble.position = pos.clamp(
+		Vector2(half, panel.size.y + 20),
+		Vector2(screen.x - half, screen.y - 30)
 	)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -93,7 +79,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	var clicked := false
-
+	
 	if event is InputEventMouseButton:
 		clicked = event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 
