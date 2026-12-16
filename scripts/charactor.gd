@@ -14,8 +14,10 @@ var recording_start_velocity: Vector2
 var recording_ghost: AnimatedSprite2D
 var can_move: bool = true
 var can_jump: bool = true
+var dropping: bool = false
 
 signal frame_updated(frame: RecordedFrame)
+signal drop_finished
 
 func _ready() -> void:
 	original_sprite_frames = sprite.sprite_frames
@@ -39,9 +41,32 @@ func enter_recording_mode() -> void:
 	sprite.sprite_frames = clone_sprite_frames
 	sprite.modulate.a = 1.0
 	sprite.show()
-	sprite.play("idle")
+	sprite.play("jump")
+	
+	_drop_in()
 	
 	print(clone_sprite_frames.get_animation_names())
+
+func _drop_in() -> void:
+	dropping = true
+	velocity = Vector2.ZERO
+	sprite.position.y = -24
+	sprite.modulate.a = 0.0
+	
+	var tween := create_tween()
+	tween.tween_property(sprite, "modulate:a", 1.0, 0.15)
+	tween.parallel().tween_property(sprite, "position:y", 0.0, 0.3) \
+		.set_trans(Tween.TRANS_QUAD) \
+		.set_ease(Tween.EASE_IN)
+	tween.tween_callback(_on_drop_landed)
+	tween.tween_property(sprite, "scale", Vector2(1.3, 0.7), 0.05)
+	tween.tween_property(sprite, "scale", Vector2.ONE, 0.15) \
+		.set_trans(Tween.TRANS_BACK) \
+		.set_ease(Tween.EASE_OUT)
+
+func _on_drop_landed() -> void:
+	dropping = false
+	drop_finished.emit()
 	
 func exit_recording_mode() -> void:
 	global_position = recording_start_position
