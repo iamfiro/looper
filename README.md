@@ -1,3 +1,5 @@
+<img width="980" height="622" alt="스크린샷 2026-12-17 140314" src="https://github.com/user-attachments/assets/4fd95914-b06a-4b0e-8d69-e8e72846bff1" />
+
 The main concept of our game is a 2D puzzle platformer where players can record their actions and create clones of their past selves. Each clone replays your previous actions, allowing you to work together with yourself to solve puzzles. Every loop opens up new possibilities.
 
 When coming up with the idea, I thought about how common traditional platformers are and how I could put an interesting twist on them. I personally take a lot of photos and videos in my daily life, which made me wonder: what if you could record a player's actions in a game and replay them? That's where the idea for the core mechanic came from.
